@@ -1,0 +1,392 @@
+/* Team workspace (Composition / Captain / Transfers / Predictions) — measured from the 1440px Figma frames. */
+:root {
+  --tm-blue: #085eff;
+  --tm-tab-bg: #ebf2ff;
+  --tm-pitch: #009b36;
+  --tm-pitch-light: #03a434;
+  --tm-up: #0cca4a;
+  --tm-down: #ff3b3b;
+}
+
+.tm-workspace { display: flex; align-items: flex-start; gap: 24px; flex: 1; min-width: 0; margin-top: 24px; font-family: var(--mf-font); }
+.tm-main { width: 759px; flex-shrink: 0; min-width: 0; }
+.tm-aside { width: 313px; flex-shrink: 0; }
+
+/* Tabs bar 759 x 42 */
+.tm-tabs { display: flex; height: 42px; box-sizing: border-box; padding: 4px; gap: 0; border-radius: 8px; background: var(--tm-tab-bg); box-shadow: 0 2px 8px rgba(8, 94, 255, 0.08); }
+.tm-tabs a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 8px; color: var(--color-ink); font-size: 15px; text-decoration: none; }
+.tm-tabs a svg { width: 18px; height: 18px; }
+.tm-tabs a.is-active { background: #fff; color: var(--tm-blue); font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); }
+.tm-tabs a:not(.is-active):hover { background: rgba(255, 255, 255, 0.6); }
+
+.tm-note { margin: 16px 0 0; font-size: 13px; line-height: 1.4; color: #4a5568; }
+.tm-alert { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+.tm-alert--error { background: #fff0f0; color: #b42318; }
+.tm-alert--success { background: #ecfdf3; color: #067647; }
+.tm-alert--info { background: var(--tm-tab-bg); color: #1d3a8a; }
+/* Negative-scenario line (frame "Negative scenario Compo"): red text behind a cross, no background. */
+.tm-notice { margin: 24px 0 0; font-family: var(--mf-font); font-size: 13px; line-height: 1.4; color: var(--tm-down); }
+.tm-notice::before { content: "\2715"; margin-right: 6px; }
+
+/* Valeur / Spéculation / Possesseur */
+.tm-switch { display: flex; width: max-content; margin-top: 24px; height: 32px; border-radius: 8px 8px 0 0; overflow: hidden; }
+.tm-switch button { border: 0; padding: 0 24px; background: #f7f5f5; color: #8a8a8a; font: inherit; font-size: 12px; cursor: pointer; }
+.tm-switch button.is-active { background: var(--tm-blue); color: #fff; font-weight: 700; }
+
+/* Pitch 499 x 646 + bench 252 x 646 */
+.tm-field { display: flex; gap: 8px; }
+.tm-pitch, .tm-bench { position: relative; height: 646px; flex-shrink: 0; overflow: hidden; background: repeating-linear-gradient(180deg, #00a336 0 51px, var(--tm-pitch) 51px 102px); }
+.tm-pitch { width: 499px; border-radius: 0 8px 8px 8px; }
+.tm-bench { width: 252px; border-radius: 0 8px 8px 0; }
+.tm-markings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tm-pitch-rows { position: relative; padding-top: 23px; }
+.tm-bench .tm-pitch-rows { padding-top: 22px; }
+.tm-row { height: 164px; display: flex; justify-content: center; align-items: flex-start; gap: 16px; }
+.tm-row--bench { gap: 24px; }
+
+/* Player slot: 40x37 jersey, 6px gap, 90x62 card */
+.tm-slot { width: 100px; border: 0; padding: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--color-ink); font-family: inherit; cursor: pointer; }
+.tm-slot:disabled, .tm-slot[aria-disabled="true"] { cursor: not-allowed; }
+.tm-jersey { position: relative; width: 40px; height: 37px; display: block; }
+/* Resting size = the old 56x52 / 1.12, so the 1.12 hover zoom lands exactly on the previous size (client, 29 Nov). */
+.tm-jersey img { width: 50px; height: 46px; margin: -4.5px -5px; object-fit: contain; display: block; }
+.tm-captain { position: absolute; left: calc(50% + 15.5px); top: calc(50% - 1.5px); width: 18px; height: 18px; border-radius: 50%; background: #fff; color: var(--tm-pitch); font-size: 12px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+.tm-card { width: 100px; height: 76px; box-sizing: border-box; padding: 7px 0 7px; gap: 7px; justify-content: flex-start; border-radius: 8px; background: #fff; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.28); display: flex; flex-direction: column; align-items: center; }
+.tm-card-name { max-width: 94px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 16px; }
+.tm-card-value { font-size: 12px; line-height: 16px; font-weight: 700; }
+.tm-pill { margin-top: 0; height: 17px; min-width: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 700; color: #fff; background: #9aa3b2; }
+/* White text on the coloured pill: wins over the generic `.is-up` / `.is-down` text colours in profile.css. */
+.tm-pill.is-up { background: var(--tm-up); color: #fff; }
+.tm-pill.is-down { background: var(--tm-down); color: #fff; }
+.tm-pill--owners { background: #e8e8e8; color: var(--color-ink); }
+.tm-pill-sep { margin: 0 3px; opacity: 0.5; }
+.tm-slot.is-selected .tm-card { outline: 3px solid var(--tm-blue); }
+.tm-slot.is-eligible .tm-card { outline: 3px solid #fff; }
+.tm-slot.is-ineligible, .tm-slot.is-frozen { opacity: 0.55; }
+.tm-slot--empty { height: 105px; justify-content: center; border: 2px dashed rgba(255, 255, 255, 0.7); border-radius: 8px; color: #fff; }
+.tm-slot-plus { font-size: 24px; line-height: 1; }
+.tm-slot-pos { font-size: 11px; font-weight: 700; }
+
+/* Right panels (Bonus, Captain, Transfers, Predictions) 313px */
+.tm-panel { width: 313px; box-sizing: border-box; border-radius: 8px; overflow: hidden; background: var(--tm-tab-bg); min-height: 766px; box-shadow: 0 2px 10px rgba(8, 94, 255, 0.12); }
+.tm-panel-head { height: 55px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; background: var(--tm-blue); color: #fff; }
+.tm-panel-head h2 svg { width: 15px; height: 15px; }
+.tm-panel-head h2 { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700; }
+.tm-badge { height: 20px; padding: 0 6px; border-radius: 8px; background: #fff; color: var(--tm-blue); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; }
+.tm-bonus-list { list-style: none; margin: 24px 0 0; padding: 8px 0; border-radius: 8px 8px 0 0; background: #fff; }
+.tm-bonus-item { width: 100%; box-sizing: border-box; padding: 0 8px; margin: 0 0 8px; border: 0; background: transparent; display: flex; align-items: center; gap: 8px; text-align: left; font-family: inherit; cursor: pointer; position: relative; height: 60px; }
+.tm-bonus-item img { width: 60px; height: 60px; border-radius: 8px; flex-shrink: 0; }
+.tm-bonus-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 10.5px; line-height: 13px; color: #1a1a1a; padding-right: 36px; }
+.tm-bonus-text strong { font-size: 11px; font-weight: 700; }
+.tm-bonus-count { position: absolute; right: 10px; top: 0; height: 22px; min-width: 24px; box-sizing: border-box; border: 1px solid var(--tm-blue); border-radius: 8px; color: var(--tm-blue); font-size: 10px; font-weight: 700; display: grid; place-items: center; background: #fff; }
+.tm-bonus-item.is-chosen { background: var(--tm-tab-bg); border-radius: 8px; }
+
+@media (max-width: 1100px) {
+  .tm-workspace { flex-direction: column; }
+  .tm-main { width: 100%; }
+  .tm-aside, .tm-panel { width: 100%; }
+  .tm-field { overflow-x: auto; }
+}
+
+/* Captain panel */
+.tm-cap-list { list-style: none; margin: 24px 0 0; padding: 0; background: #fff; }
+.tm-cap-row { height: 48.5px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 10px; border-bottom: 1px solid #e8edf5; }
+.tm-cap-pick { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 0; font-family: inherit; text-align: left; cursor: pointer; color: var(--color-ink); }
+.tm-cap-pick:disabled { cursor: default; }
+.tm-cap-row.is-frozen .tm-cap-pick { opacity: 0.55; cursor: not-allowed; }
+.tm-cap-locked { margin: 0 0 12px; }
+.tm-check { width: 12px; height: 12px; box-sizing: border-box; border: 1px solid #7f8da8; border-radius: 2px; display: grid; place-items: center; flex-shrink: 0; }
+.tm-check.is-checked { background: var(--tm-blue); border-color: var(--tm-blue); }
+.tm-cap-pick img { width: 36px; height: 34px; object-fit: contain; flex-shrink: 0; }
+.tm-cap-name { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13px; line-height: 15px; }
+.tm-cap-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-cap-name em { align-self: flex-start; font-style: normal; font-size: 8px; line-height: 10px; padding: 1px 4px; border-radius: 3px; background: #eaf1ff; color: #35507f; }
+.tm-cap-count { min-width: 34px; height: 24px; box-sizing: border-box; border: 1.5px solid var(--tm-blue); border-radius: 8px; color: var(--tm-blue); font-size: 11px; font-weight: 700; display: grid; place-items: center; background: #fff; }
+.tm-cap-count.is-selected { background: var(--tm-blue); color: #fff; }
+.tm-cap-count.is-exhausted { border-color: var(--tm-down); color: var(--tm-down); }
+.tm-cap-eye { color: var(--tm-blue); display: grid; place-items: center; }
+.tm-cap-list + * { margin: 0; }
+
+/* Transfers + Predictions reuse the Bonus / Captain workspace; only the panel body differs. */
+.tm-main--static .tm-slot { cursor: default; }
+.tm-panel--form { display: flex; flex-direction: column; height: 780px; }
+.tm-panel-quota { display: flex; gap: 6px; padding: 0 16px 14px; background: var(--tm-blue); flex-shrink: 0; }
+.tm-panel--form .transfer-drawer-body { flex: 1; min-height: 0; padding: 16px 12px 12px; }
+.tm-panel--form .transfer-drawer-footer { border-radius: 8px 8px 0 0; }
+.prediction-drawer .prediction-summary { margin: 16px 12px 0; padding: 10px 12px; border-radius: 8px; background: #fff; font-size: 12px; line-height: 1.4; }
+.prediction-drawer .prediction-summary p { margin: 0; }
+.prediction-drawer .prediction-drawer-list { margin-top: 16px; padding: 4px 16px 16px; border-radius: 8px 8px 0 0; background: #fff; overflow: visible; }
+.prediction-drawer .prediction-summary + .prediction-drawer-list { margin-top: 12px; }
+.prediction-drawer .tm-panel-head { gap: 12px; }
+@media (max-width: 1100px) { .tm-panel--form { height: auto; max-height: none; } }
+.prediction-drawer { display: flex; flex-direction: column; height: 780px; }
+.prediction-drawer .prediction-drawer-list { flex: 1; min-height: 0; overflow-y: auto; border-radius: 8px 8px 0 0; }
+@media (max-width: 1100px) { .prediction-drawer { height: auto; } }
+
+/* Hover affordances: name -> player panel, jersey -> team page */
+.tm-card-name--link { cursor: pointer; }
+.tm-card-name--link:hover, .tm-card-name--link:focus-visible { color: var(--tm-blue); text-decoration: underline; outline: none; }
+.tm-jersey-link { display: block; cursor: pointer; transition: transform 0.12s ease; }
+.tm-jersey-link:hover, .tm-jersey-link:focus-visible { transform: scale(1.12); outline: none; }
+
+/* Help tooltips */
+.tm-help { position: relative; display: inline-flex; align-items: center; cursor: help; outline: none; }
+.tm-help-pop { position: absolute; z-index: 20; top: calc(100% + 8px); left: -12px; width: 240px; padding: 10px 12px; border-radius: 8px; background: #121212; color: #fff; font-size: 12px; font-weight: 400; line-height: 1.4; text-align: left; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.12s ease, transform 0.12s ease; pointer-events: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
+.tm-help:hover .tm-help-pop, .tm-help:focus-visible .tm-help-pop { opacity: 1; visibility: visible; transform: none; }
+
+/* Captain eye is now a button */
+.tm-cap-eye { border: 0; background: transparent; padding: 0; cursor: pointer; }
+
+/* Speculation period filter */
+.tm-spec { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 12px; color: #4a5568; }
+.tm-spec select, .tm-spec input { height: 30px; box-sizing: border-box; border: 1px solid #e0e0e0; border-radius: 8px; padding: 0 8px; background: #fff; font: inherit; font-size: 12px; color: var(--color-ink); }
+
+/* Quick-reference player panel (opens to the left of the right-hand panel) */
+.tm-workspace--with-player .tm-aside { position: relative; }
+.tm-player-panel { position: absolute; z-index: 10; top: 0; right: calc(100% + 16px); width: 280px; box-sizing: border-box; border-radius: 8px; overflow: hidden; background: var(--tm-tab-bg); box-shadow: 0 2px 10px rgba(8, 94, 255, 0.12); animation: tm-slide-in 0.18s ease-out; }
+.tm-player-panel header { height: 55px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; background: var(--tm-blue); color: #fff; }
+.tm-player-panel h2 { margin: 0; font-size: 16px; }
+.tm-player-panel header button { border: 0; background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.tm-player-body { margin-top: 24px; padding: 16px; background: #fff; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.tm-player-body img { width: 96px; height: 90px; object-fit: contain; }
+.tm-player-body dl { width: 100%; margin: 8px 0 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; font-size: 13px; }
+.tm-player-body dt { color: #687182; }
+.tm-player-body dd { margin: 0; font-weight: 700; text-align: right; }
+.tm-player-body a { margin-top: 8px; color: var(--tm-blue); font-size: 13px; font-weight: 700; }
+@keyframes tm-slide-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1100px) { .tm-player-panel { position: static; width: 100%; margin-bottom: 16px; } }
+
+/* Transfer panel typography (review round) */
+.tm-panel .transfer-slot-name, .tm-panel .transfer-slot-price { font-weight: 400; }
+.tm-panel .catalogue-player-name { font-weight: 400; }
+.tm-panel .catalogue-player-price { font-weight: 700; }
+.tm-panel .cost-row:not(.cost-total-row) .cost-label, .tm-panel .cost-row:not(.cost-total-row) .cost-val { font-weight: 400; }
+.tm-panel .filter-pill-btn { font-weight: 400; font-size: clamp(0.7rem, 0.76vw, 0.8rem); color: #94A3B8; }
+.tm-panel .filter-pill-btn .chev { display: inline-flex; color: #64748B; }
+.tm-panel .filter-pill-btn.is-set { color: var(--color-ink); }
+
+/* Prediction results: black = not played yet, green = correct, red = wrong */
+.prediction-drawer .prediction-choice button[data-result="correct"] { border-color: var(--tm-up); background: var(--tm-up); color: #fff; opacity: 1; }
+.prediction-drawer .prediction-choice button[data-result="wrong"] { border-color: var(--tm-down); background: var(--tm-down); color: #fff; opacity: 1; }
+.prediction-drawer .prediction-choice button:disabled { color: var(--color-ink); opacity: 1; }
+.prediction-drawer .prediction-choice button[aria-pressed=true]:disabled:not([data-result]) { background: var(--tm-blue); border-color: var(--tm-blue); color: #fff; }
+
+/* Quick player profile: stats and last scores (PRD §20.9) */
+.tm-player-close { color: #fff; font-size: 22px; line-height: 1; text-decoration: none; }
+.tm-player-body dd a { color: inherit; font-weight: 700; margin: 0; font-size: inherit; }
+.tm-player-cards { display: inline-flex; gap: 8px; justify-content: flex-end; }
+.tm-player-cards span { display: inline-flex; align-items: center; gap: 3px; }
+.tm-player-loading { margin: 0; font-size: 12px; color: #687182; }
+.tm-player-last { width: 100%; margin-top: 4px; }
+.tm-player-last h3 { margin: 0 0 6px; font-size: 12px; font-weight: 700; }
+.tm-player-last ul { list-style: none; margin: 0; padding: 0; }
+.tm-player-last li { display: grid; grid-template-columns: 26px 1fr auto 1fr 52px; align-items: center; gap: 4px; height: 24px; font-size: 11px; border-top: 1px solid #f0f0f0; }
+.tm-player-last li span:first-of-type { text-align: right; }
+.tm-player-last li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tm-player-last strong { text-align: right; font-weight: 700; } .tm-player-last .is-up { color: #10c64a; } .tm-player-last .is-down { color: #ff2b2b; }
+.tm-player-last .pf-score { margin: 0; }
+/* Club page: the quick profile opens as a drawer at the right of the page. */
+.cp-drawer { position: fixed; right: 24px; top: 140px; z-index: 40; max-height: calc(100vh - 120px); overflow: auto; border-radius: 8px; }
+
+/* History pitch: player bought on that matchday (client, 28 Nov: "the pitch with the replacement player"). */
+.tm-incoming { position: absolute; right: calc(50% + 15.5px); top: calc(50% - 1.5px); width: 18px; height: 18px; border-radius: 50%; background: #10c64a; color: #fff; display: grid; place-items: center; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.tm-incoming::before { content: ""; width: 10px; height: 10px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Valeur / Marché / Effectif switch with the market period selector on its right (client, 28 Nov). */
+.tm-switchbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 24px; min-height: 32px; }
+.tm-switchbar .tm-switch { margin-top: 0; }
+.tm-switchbar .tm-spec { margin: 0 0 2px; gap: 12px; }
+.tm-spec-opt { height: 28px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; font: inherit; font-size: 12px; color: #8a8a8a; cursor: pointer; white-space: nowrap; }
+.tm-spec-opt:hover { color: var(--tm-blue); }
+.tm-spec-opt.is-active { border-color: var(--tm-blue); color: var(--tm-blue); background: #fff; }
+.tm-spec-opt--date svg { color: #6b7280; }
+.tm-spec-opt--date.is-active svg { color: var(--tm-blue); }
+.tm-spec .tm-spec-date { height: 28px; width: 128px; border-color: var(--tm-blue); }
+
+/* Help bubble (client, 28 Nov: "not displaying correctly"). The panels clip their overflow for the rounded corners, so the bubble is
+   anchored to the panel title (not the icon) and kept inside the 313px panel; look per Figma "Help" frames: white card, dark text. */
+.tm-panel-head h2 { position: relative; }
+.tm-panel-head .tm-help { position: static; }
+.tm-panel-head .tm-help-pop { left: 0; top: calc(100% + 10px); width: 270px; max-width: calc(313px - 32px); }
+.tm-help-pop { background: #fff; color: var(--color-ink); padding: 8px 12px; font-size: 12px; line-height: 16px; box-shadow: 0 4px 16px rgba(9, 9, 9, .18); border: 1px solid #e6e9ef; z-index: 50; }
+.tm-help:focus .tm-help-pop { opacity: 1; visibility: visible; transform: none; }
+
+/* Transfer panel (client, 28 Nov). Inputs and buttons inherit the app font (DM Sans) instead of the system font; radius 8 everywhere. */
+.tm-panel input, .tm-panel button, .tm-panel select { font-family: inherit; }
+.tm-panel .transfer-dashed-slot.is-empty { justify-content: flex-start; text-align: left; font-weight: 400; font-size: 12px; color: var(--color-ink); background: #F5F5F5; padding: 0 8px; }
+.tm-panel .transfer-search-box { border-radius: 8px; padding: 0 8px; height: 32px; }
+.tm-panel .transfer-search-box input { font-size: 12px; font-weight: 400; }
+.tm-panel .filter-pill-btn { border-radius: 8px; padding: 0 8px; height: 28px; font-size: 12px; font-weight: 400; color: #8a8a8a; }
+.tm-panel .budget-toggle-pill, .tm-panel .budget-toggle-pill.is-active { border: 0; padding: 0; background: transparent; font-weight: 400; font-size: 12px; }
+.tm-panel .cost-row:not(.cost-total-row) .cost-label, .tm-panel .cost-row:not(.cost-total-row) .cost-val { font-weight: 400; font-size: 10px; }
+.tm-panel .cost-row:not(.cost-total-row) .cost-label, .tm-panel .cost-row:not(.cost-total-row) .cost-val.val-positive, .tm-panel .cost-row:not(.cost-total-row) .cost-val.val-negative { color: var(--color-ink) !important; }
+.tm-panel .transfer-valider-btn { font-weight: 700; font-size: 12px; }
+.tm-panel .filter-pill-btn { white-space: nowrap; gap: 4px; min-width: 0; overflow: hidden; }
+
+/* Predictions (client, 28 Nov): regular-weight 1 / N / 2; my pick in blue (never black); after the match my pick turns green or red
+   and the actual result is shown in black; no separator under the last match. */
+.prediction-drawer .prediction-choice button { font-weight: 400; font-family: inherit; }
+.prediction-drawer .prediction-choice button[aria-pressed=true]:not([data-result]) { border-color: var(--tm-blue); background: var(--tm-blue); color: #fff; }
+.prediction-drawer .prediction-choice button[data-actual="true"] { border-color: var(--color-ink); background: var(--color-ink); color: #fff; opacity: 1; }
+.prediction-drawer-row:last-child { border-bottom: 0; }
+
+/* Transfer filters (client, 29 Nov: "the Poste / Prix / Club filters don't work"): each pill wraps a real <select>.
+   The select covers the whole pill so the native menu opens anywhere on it; the chevron sits on top, click-through. */
+.tm-panel .transfer-filters-row .filter-pill-btn { position: relative; padding: 0; }
+.tm-panel .filter-pill-btn select { appearance: none; -webkit-appearance: none; width: 100%; height: 100%; min-width: 0; border: 0; padding: 0 20px 0 8px; background: transparent; font: inherit; color: inherit; cursor: pointer; text-overflow: ellipsis; }
+.tm-panel .filter-pill-btn select:disabled { cursor: not-allowed; }
+.tm-panel .filter-pill-btn .chev { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.tm-panel .filter-pill-btn:focus-within { border-color: var(--color-primary); }
+
+/* Panel insets (client, 29 Nov, as on the Transfer panel): the white content never touches the panel edge —
+   8px left and right, 16px from the panel header. Applies to the Bonus, Captain and Predictions panels. */
+.tm-panel .tm-bonus-list,
+.tm-panel .tm-cap-list,
+.prediction-drawer .prediction-drawer-list,
+.prediction-drawer .prediction-summary + .prediction-drawer-list { margin: 16px 8px 0; border-radius: 8px; }
+.prediction-drawer .prediction-summary { margin: 16px 8px 0; border-radius: 8px; }
+.prediction-drawer .prediction-drawer-list { margin-bottom: 8px; }
+.prediction-drawer .prediction-summary + .prediction-drawer-list { margin-top: 8px; }
+.tm-panel .tm-cap-list { overflow: hidden; }
+
+/* Player panel header = the Players page banner (client, 29 Nov; Figma "Panel Player in / out"):
+   striped blue banner, trimmed shirt top-left with club / position chips, close button top-right, first name light, SURNAME bold, value. */
+.tm-player-panel .tm-player-banner { position: relative; height: 140px; padding: 0; display: block; background: #2e5ec2 center / cover no-repeat; color: #fff; overflow: hidden; }
+.tm-player-shirt { position: absolute; left: -28px; top: -14px; width: 150px; height: auto; pointer-events: none; }
+.tm-player-tags { position: absolute; left: 8px; top: 100px; margin: 0; display: flex; gap: 4px; }
+.tm-player-tags span { height: 19px; padding: 0 6px; display: grid; place-items: center; border-radius: 8px; background: #fff; color: var(--color-ink); font-size: 11px; font-weight: 500; }
+.tm-player-panel .tm-player-close { position: absolute; right: 12px; top: 12px; width: 22px; height: 22px; padding: 0; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; line-height: 0; }
+.tm-player-id { position: absolute; right: 16px; top: 40px; text-align: right; max-width: 150px; }
+.tm-player-id span { display: block; font-size: 17px; line-height: 21px; font-weight: 300; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-player-panel .tm-player-id h2 { margin: 0; font-size: 17px; line-height: 21px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-player-id strong { display: block; margin-top: 14px; font-size: 22px; line-height: 26px; font-weight: 700; }
+.tm-player-panel .tm-player-banner + .tm-player-body { margin: 16px 8px 8px; border-radius: 8px; }
+
+/* B14 tooltips (PRD §26.1). Same white bubble as the panel help; each anchor keeps the bubble inside its clipping box. */
+/* Captain "3/6" counter: bubble to the left of the counter, vertically centred on the row (never clipped by the panel). */
+/* v3b: the bubble opens below the counter, right-aligned, so it never covers the hovered row's jersey, name or club chip. */
+.tm-help--cap { position: relative; }
+.tm-help--cap .tm-help-pop { top: calc(100% + 6px); bottom: auto; left: auto; right: 0; width: 200px; transform: translateY(-4px); }
+.tm-help--cap:hover .tm-help-pop, .tm-help--cap:focus .tm-help-pop, .tm-help--cap:focus-visible .tm-help-pop { transform: none; }
+/* The last rows open upwards so the bubble stays inside the panel's clip. */
+.tm-cap-row:nth-last-child(-n+2) .tm-help--cap .tm-help-pop { top: auto; bottom: calc(100% + 6px); transform: translateY(4px); }
+.tm-cap-row:nth-last-child(-n+2) .tm-help--cap:hover .tm-help-pop, .tm-cap-row:nth-last-child(-n+2) .tm-help--cap:focus .tm-help-pop { transform: none; }
+/* v3b round 2 (desktop): any bubble inside the list hides a neighbouring row, so the bubble leaves the panel. It is anchored on
+   the row and opens to the panel's left (over the bench), vertically centred on the hovered row. The Captain panel and its list
+   no longer clip their overflow; the blue head keeps the panel's rounded top corners itself. */
+@media (min-width: 1100px) {
+  .tm-panel:has(> .tm-cap-list) { overflow: visible; }
+  .tm-panel:has(> .tm-cap-list) > .tm-panel-head { border-radius: var(--radius) var(--radius) 0 0; }
+  .tm-panel .tm-cap-list { overflow: visible; }
+  .tm-cap-row { position: relative; }
+  .tm-help--cap { position: static; }
+  .tm-help--cap .tm-help-pop,
+  .tm-cap-row:nth-last-child(-n+2) .tm-help--cap .tm-help-pop { top: 50%; bottom: auto; left: auto; right: calc(100% + 20px); width: 200px; transform: translate(4px, -50%); }
+  .tm-help--cap:hover .tm-help-pop, .tm-help--cap:focus .tm-help-pop, .tm-help--cap:focus-visible .tm-help-pop,
+  .tm-cap-row:nth-last-child(-n+2) .tm-help--cap:hover .tm-help-pop, .tm-cap-row:nth-last-child(-n+2) .tm-help--cap:focus .tm-help-pop { transform: translate(0, -50%); }
+}
+/* Transfer quota badge, at the right end of the panel head: bubble drops below, right-aligned, inside the 313px panel. */
+.tm-panel-head .tm-help--end { position: relative; }
+.tm-panel-head .tm-help--end .tm-help-pop { left: auto; right: 0; top: calc(100% + 10px); width: 240px; }
+.tm-panel > .tm-quota-note { margin: 12px 8px 0; font-size: 12px; line-height: 16px; }
+/* Mercato window state (open until …, or closed while orders execute): inside the Transfers panel, same box as the quota note. */
+.tm-panel > .tm-mercato-note { margin: 12px 8px 0; font-size: 12px; line-height: 16px; }
+/* +/− pill on a pitch card: bubble above the pill, centred (the pitch clips its overflow, so it stays over the card). */
+.tm-help--pill { cursor: inherit; }
+/* v3b: the bubble drops below the pill (under the card) so the card's name and value stay readable; the last row of the
+   pitch and bench opens above instead, where the pitch edge would clip it. */
+.tm-help--pill .tm-help-pop { top: calc(100% + 10px); bottom: auto; left: 50%; width: 120px; padding: 6px 8px; text-align: center; transform: translate(-50%, -4px); }
+.tm-row:last-child .tm-help--pill .tm-help-pop { top: auto; bottom: calc(100% + 6px); transform: translate(-50%, 4px); }
+.tm-help--pill:hover .tm-help-pop, .tm-help--pill:focus .tm-help-pop, .tm-help--pill:focus-visible .tm-help-pop { transform: translate(-50%, 0); }
+/* Frozen player on the transfer pitch (Figma "Hover player no transfert"): only the card fades, the bubble stays opaque. */
+/* Frozen-player bubble (Figma "Hover player no transfert": one line, ~372 px). It is anchored on the row, not the
+   100 px card, and centred on the pitch so a one-line bubble never meets the pitch's overflow clip on edge cards. */
+.tm-row { position: relative; }
+.tm-slot.is-frozen.has-hint { opacity: 1; }
+.tm-slot.is-frozen.has-hint > .tm-jersey, .tm-slot.is-frozen.has-hint > .tm-card { opacity: 0.55; }
+.tm-slot-hint { top: 40px; left: 50%; width: max-content; max-width: calc(100% - 16px); white-space: nowrap; transform: translate(-50%, 4px); }
+/* The 252 px bench cannot hold the one-line bubble: it wraps inside the bench instead of being clipped. */
+.tm-bench .tm-slot-hint { white-space: normal; }
+.tm-slot.has-hint:hover .tm-slot-hint, .tm-slot.has-hint:focus-visible .tm-slot-hint { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+/* C11: player names in the transfer slots, Mercato orders and quick profile open the player page. */
+.tm-name-link { color: inherit; text-decoration: none; }
+.transfer-slot-name.tm-name-link { color: var(--color-ink); }
+.tm-name-link:hover, .tm-name-link:focus-visible { color: var(--tm-blue); text-decoration: underline; }
+.tm-player-id .tm-name-link:hover, .tm-player-id .tm-name-link:focus-visible { color: inherit; }
+
+/* v3b transfer panel (Figma "Transferts"): nothing in the panel is clipped. The panel keeps its 780px frame height but grows
+   when the content is taller (pending Mercato orders), instead of scrolling step 3 under the footer. The footer is the bottom
+   of the panel itself (white, hairline on top), not a separate rounded card. */
+@media (min-width: 1100px) {
+  .tm-panel--form { height: auto; min-height: 780px; }
+  .tm-panel--form .transfer-drawer-body { overflow: visible; }
+  .tm-panel--form .transfer-drawer-footer { margin-top: auto; border-radius: 0; box-shadow: none; border-top: 1px solid #e6e9ef; }
+  .tm-panel:has(> .tm-cap-foot) { display: flex; flex-direction: column; }
+}
+/* Grey "Budget : 2,21 M€" strip right under the blue header. */
+.tm-panel-budget { flex-shrink: 0; padding: 8px var(--panel-pad-x); background: #e8e8e8; color: var(--color-ink); font-size: 14px; line-height: 18px; font-weight: 700; }
+.tm-panel-note { display: none; }
+
+/* v3b captain panel (Figma "Captain"): full-width Valider at the bottom, grey until a new captain is ticked. */
+.tm-cap-foot { margin-top: auto; padding: 16px var(--panel-pad-x); }
+.tm-cap-submit { width: 100%; height: 32px; border: 0; border-radius: var(--radius); background: #e8e8e8; color: #fff; font-family: inherit; font-size: 12px; font-weight: 700; cursor: not-allowed; }
+.tm-cap-submit.is-enabled { background: var(--tm-blue); cursor: pointer; }
+.tm-cap-submit.is-enabled:hover { background: var(--color-primary-hover); }
+
+/* Mercato order book ("Carnet de transferts", Figma "Team Page - Transfert MERCATO"; docs/MERCATO_ORDER_BOOK_PLAN.md). */
+.tm-order-tabs { display: flex; gap: 4px; margin: 0; padding: 0 16px 12px; background: var(--tm-blue); flex-shrink: 0; }
+.tm-order-tab { flex: 1; height: 30px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background 140ms ease-out; }
+.tm-order-tab:hover { background: rgba(255, 255, 255, 0.26); }
+.tm-order-tab.is-active { background: #fff; color: var(--tm-blue); font-weight: 700; }
+.tm-order-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tm-order-count { min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: var(--tm-tab-bg); color: var(--tm-blue); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.tm-order-tab:not(.is-active) .tm-order-count { background: rgba(255, 255, 255, 0.24); color: #fff; }
+
+.tm-panel--form .tm-order-body { overflow-y: auto; }
+.tm-order-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.tm-order-card { background: #fff; border-radius: 8px; padding: 10px 12px 0; box-shadow: 0 1px 3px rgba(8, 94, 255, 0.06); transition: opacity 220ms ease-out, box-shadow 220ms ease-out; }
+.tm-order-card.is-new { box-shadow: 0 0 0 2px var(--tm-blue); }
+.tm-order-card.is-pending { opacity: 0.6; }
+.tm-order-top { display: flex; align-items: center; gap: 6px; min-height: 24px; margin-bottom: 6px; }
+.tm-order-top .tm-help--end { margin-left: auto; }
+.tm-order-tag { height: 20px; padding: 0 6px; border-radius: 4px; font-size: 12px; display: inline-flex; align-items: center; }
+.tm-order-tag--GK { background: #fff6dc; color: #8a5a00; }
+.tm-order-tag--DF { background: #eceeff; color: #4f53c4; }
+.tm-order-tag--MF { background: #e6f7ee; color: #0b7a3e; }
+.tm-order-tag--FW { background: #ffe9e9; color: #c22a2a; }
+.tm-order-status { height: 20px; padding: 0 6px; border-radius: 4px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; }
+.tm-order-status--done { background: #ecfdf3; color: #067647; }
+.tm-order-status--rejected { background: #fff0f0; color: #b42318; }
+.tm-order-bin { width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--tm-blue); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease-out; }
+.tm-order-bin:hover { background: var(--tm-tab-bg); }
+.tm-order-bin:active { transform: scale(0.96); }
+.tm-order-bin:focus-visible { outline: 2px solid var(--tm-blue); outline-offset: 1px; }
+.tm-order-row { display: flex; align-items: center; gap: 8px; height: 30px; padding-left: 10px; font-size: 12px; color: var(--color-ink); }
+.tm-order-arrow { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tm-order-arrow--out { background: #ffe9e9; color: var(--tm-down); }
+.tm-order-arrow--in { background: #e6f9ed; color: var(--tm-up); }
+.tm-order-jersey { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
+.tm-order-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; }
+.tm-order-name.is-strong, .tm-order-value.is-strong { font-weight: 700; }
+.tm-order-value { margin-left: auto; padding-right: 4px; white-space: nowrap; }
+.tm-order-cost { display: flex; align-items: center; justify-content: space-between; margin: 6px -12px 0; padding: 10px 12px; border-top: 1px solid #eef1f6; font-size: 12px; }
+.tm-order-cost b { font-weight: 700; }
+.tm-order-confirm { margin: 0 -12px; padding: 10px 12px; border-top: 1px solid #eef1f6; background: #f8faff; border-radius: 0 0 8px 8px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--color-ink); }
+.tm-order-confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.tm-order-keep, .tm-order-delete { height: 30px; padding: 0 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.tm-order-keep { border: 1px solid #d5dbe6; background: #fff; color: var(--color-ink); }
+.tm-order-delete { border: 0; background: var(--tm-down); color: #fff; }
+.tm-order-keep:disabled, .tm-order-delete:disabled { opacity: 0.6; cursor: not-allowed; }
+.tm-order-error { margin: 0 0 10px; font-size: 12px; color: #b42318; }
+.tm-order-empty { padding: 28px 16px; border: 1px dashed #c7d4ee; border-radius: 8px; background: #fff; text-align: center; font-size: 13px; color: #64748b; }
+.tm-order-footer { display: flex; flex-direction: column; gap: 10px; }
+.tm-order-help { margin: 0; font-size: 11px; line-height: 1.45; text-align: justify; color: var(--color-ink); }
+.tm-order-footer .transfer-budget-mint-card { margin: 0; }
+.tm-order-reason { margin: -4px 0 0; font-size: 11px; color: #64748b; text-align: center; }
+@media (max-width: 1100px) {
+  .tm-order-bin { width: 44px; height: 44px; }
+  .tm-order-tab { height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-order-card, .tm-order-tab, .tm-order-bin { transition: none; }
+}
