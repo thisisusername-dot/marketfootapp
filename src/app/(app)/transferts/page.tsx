@@ -160,6 +160,7 @@ export default async function TransfersPage({ searchParams }: { searchParams: Pr
         windowClosesAt={matchday?.status === "mercado" ? matchday.mercato_closes_at : null}
         mercatoStage={matchday?.status === "mercado" ? matchday.mercato_stage : null}
         impactPerOrder={impactPerOrder}
+        commission={settings.transfers.fixedMercadoCommission}
         initialView={requestedView === "carnet" || requestedView === "ordre" ? requestedView : null}
         nextWindowOpensAt={nextWindow?.mercato_opens_at && new Date(nextWindow.mercato_opens_at) > new Date() ? nextWindow.mercato_opens_at : null}
       />
