@@ -3,6 +3,7 @@
 import { useActionState, useMemo, useState } from "react";
 import Link from "next/link";
 import { Bench, DisplayModeSwitch, Pitch, PlayerCard, type DisplayMode, type PitchPlayer } from "@/components/team/pitch";
+import { MarketPeriodPicker, useMarketPeriod, type ValueChange } from "@/components/team/market-period";
 import { SheetBackdrop, TeamTabs } from "@/components/team/team-tabs";
 import { HelpTip } from "@/components/team/help-tip";
 import { clubShortName, initialSurname } from "@/lib/names";
@@ -48,6 +49,7 @@ export type TransferMember = {
   clubName?: string;
   clubId?: string;
   acquiredValue?: number;
+  valueHistory?: ValueChange[];
   owners?: number;
   starters?: number;
 };
@@ -104,6 +106,7 @@ export function TransferManager({
   impactPerOrder = 10_000,
   commission = 100_000,
   initialView = null,
+  lastMercatoAt = null,
 }: {
   members: TransferMember[];
   catalogue: CataloguePlayer[];
@@ -129,6 +132,8 @@ export function TransferManager({
   commission?: number;
   /** Tab asked for in the URL (?vue=carnet|ordre). */
   initialView?: "carnet" | "ordre" | null;
+  /** End of the last executed Mercato (ISO), the default start of the "Marché" view. */
+  lastMercatoAt?: string | null;
 }) {
   const [soldPlayerId, setSoldPlayerId] = useState<string>("");
   const [boughtPlayerId, setBoughtPlayerId] = useState<string>("");
@@ -139,6 +144,7 @@ export function TransferManager({
   const [clubFilter, setClubFilter] = useState<string>("ALL");
   const [selectedPlayerForModal, setSelectedPlayerForModal] = useState<CataloguePlayer | null>(null);
   const [displayMode, setDisplayMode] = useState<DisplayMode>("value");
+  const market = useMarketPeriod(lastMercatoAt);
 
   // During the Mercato the panel has two tabs (docs/MERCATO_ORDER_BOOK_PLAN.md): the order book and the new-order form.
   const inMercato = mode === "mercado";
@@ -289,7 +295,8 @@ export function TransferManager({
           clubName: member.clubName,
           value: member.value,
           changePct: acquired > 0 ? ((member.value - acquired) / acquired) * 100 : 0,
-          speculation: member.value - acquired,
+          acquiredValue: acquired,
+          speculation: member.value - market.valueSince(member),
           owners: member.owners,
           starters: member.starters,
           isCaptain: member.isCaptain,
@@ -311,7 +318,10 @@ export function TransferManager({
     <div className={`tm-workspace tm-workspace--transfert tm-workspace--sheet${selectedPlayerForModal ? " tm-workspace--with-player" : ""}`}>
       <div className="tm-main">
         <TeamTabs active="transfert" />
-        <DisplayModeSwitch mode={displayMode} onChange={setDisplayMode} />
+        <div className="tm-switchbar">
+          <DisplayModeSwitch mode={displayMode} onChange={setDisplayMode} />
+          {displayMode === "speculation" && <MarketPeriodPicker state={market} />}
+        </div>
         <div className="tm-field">
           <Pitch rows={pitchRows} />
           <Bench rows={benchRows} />
@@ -503,6 +513,7 @@ export function TransferManager({
               </label>
             </div>
 
+            <p className="transfer-catalogue-count" aria-live="polite">{filteredCatalogue.length} joueur{filteredCatalogue.length > 1 ? "s" : ""}</p>
             {/* Catalogue list */}
             <div className="transfer-catalogue-list">
               {filteredCatalogue.map((player) => {
