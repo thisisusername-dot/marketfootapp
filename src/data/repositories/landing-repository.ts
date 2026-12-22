@@ -3,6 +3,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
+import { getLatestRankings } from "./ranking-repository";
 import { calculateStandings, type Standing } from "@/rules/league";
 import { getTeamFreezeTime } from "@/rules/freeze";
 import { marketfootRulesConfig } from "@/rules/config";
@@ -98,17 +99,8 @@ async function loadLandingData(): Promise<LandingData> {
     home: clubName.get(next.home_club_id) ?? "", away: clubName.get(next.away_club_id) ?? "",
   } : null;
 
-  // Top 3 managers by total wealth at the last completed settlement (the public general ranking).
-  const { data: settlement } = await db.from("matchday_settlements").select("id").eq("status", "completed").order("completed_at", { ascending: false }).limit(1).maybeSingle().then(checked);
-  const { data: snapshots } = settlement
-    ? await db.from("ranking_snapshots").select("gamer_id,general_rank,total_wealth").eq("settlement_id", settlement.id).order("general_rank").limit(3).then(checked)
-    : { data: [] };
-  const { data: profiles } = snapshots?.length ? await db.from("profiles").select("id,username,avatar_url").in("id", snapshots.map((s) => s.gamer_id)).then(checked) : { data: [] };
-  const profileById = new Map((profiles ?? []).map((p) => [p.id, p]));
-  const managers: LandingManager[] = (snapshots ?? []).flatMap((s) => {
-    const p = profileById.get(s.gamer_id);
-    return p ? [{ rank: s.general_rank, username: p.username, avatarUrl: p.avatar_url, wealth: Number(s.total_wealth) }] : [];
-  });
+  // Top 3 of the general ranking, as of now (same source as the signed-in sidebar).
+  const managers: LandingManager[] = (await getLatestRankings(3)).map((row) => ({ rank: row.rank, username: row.username, avatarUrl: row.avatarUrl, wealth: row.totalWealth }));
 
   return {
     nextMatch, matchday: current?.number ?? null, fixtures, standings,
